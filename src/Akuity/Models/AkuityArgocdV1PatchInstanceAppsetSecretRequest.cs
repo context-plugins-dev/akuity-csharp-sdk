@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using Akuity.Core.Extensions;
+using Akuity.Core.Models;
+
+namespace Akuity.Models;
+
+public record AkuityArgocdV1PatchInstanceAppsetSecretRequest
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("id")]
+    public string? Id { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("organizationId")]
+    public string? OrganizationId { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("secret")]
+    public IReadOnlyDictionary<string, AkuityArgocdV1PatchInstanceAppsetSecretRequestValueField>? Secret
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("workspaceId")]
+    public string? WorkspaceId { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(AkuityArgocdV1PatchInstanceAppsetSecretRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && OrganizationId.ValueEquals(other.OrganizationId)
+            && Secret.ValueEquals(other.Secret)
+            && WorkspaceId.ValueEquals(other.WorkspaceId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(OrganizationId);
+        hash.AddValue(Secret);
+        hash.AddValue(WorkspaceId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
